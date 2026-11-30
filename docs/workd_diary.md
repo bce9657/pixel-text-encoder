@@ -8,10 +8,10 @@
     - Understand the relation between RGB, $Y'P_bP_r$ and $Y'C_BC_R$
 
 2. Understandd how text can be represented as binary data
-    - How will the structur for binary data look like. 
+    - How will the structur for binary data look like? How will the bytes for characters be split for the colour values? 
 
 3. C-Implementation.
-    - write a file reader, read a ../input/ and copy it in a string to print it out in the terminal. Afterwards, create a new output file in ../output/. Creating a new output file should help create a image file.
+    - write a file reader, read a ../input/ and copy it in a strig to print it out in the terminal. Afterwards, create a new output file in ../output/. Creating a new output file should help create a image file.
 
 ### Insights
 
@@ -23,6 +23,8 @@ Image files also have a format indicator.
 ### To-Do
 
 - Which image format will be used. Which serves the goal of this project best.
+- Figure a way out to read a .txt or .pdf file with c. How can I find the last character in a text file. 
+
 
 ### Literature/Resources used
 

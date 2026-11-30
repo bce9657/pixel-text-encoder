@@ -18,7 +18,7 @@ In digital video and photography, the $Y'C_BC_R$ is a color space used as part o
 |---|---|---|
 |PDF|`25 50 44 47`|"%PDF"|
 |txt (UTF-8)|`EF BB BF`|"ï»¿"|
-|PNG|`89 50 4E 47 0D 0A 1A 0A`|"211PNG\r\n\032\n" <---|
+|PNG|`89 50 4E 47 0D 0A 1A 0A`|"211PNG\r\n\032\n" <--- **Maybe?**|
 
 
 
@@ -71,3 +71,4 @@ Human vision relies more on luminance differences than chromatic ones, which is 
 ### 6.1 File Reading
 ### 6.2 Encoding
 ### 6.3 Output Generation
+### 6.x Makefile 
