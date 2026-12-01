@@ -2,6 +2,7 @@
 
 ## 26.11.2026 - 03.12.2026
 
+
 ### Goals
 
 1. Familiarize myself with RGB, $Y'P_bP_r$ and $Y'C_BC_R$ colour spaces and ITU-R BT.601 conversion 
