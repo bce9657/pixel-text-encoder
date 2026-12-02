@@ -2,17 +2,15 @@
 #include <stdlib.h>
 
 
-int main(){
-    FILE *file = fopen("../input/test.txt", "r");
+/*REMINDER: Needs to be updated to work as a module*/
+int readFile(const char *filenPath, char *content, int ascii){
+    FILE *file = fopen("input/test.txt", "r");
 
     if(file == NULL){
         printf("Error: File either doesn't exist or cannot be opened.\n");
         return 1;
     }
 
-    char c[100];
-    int ascii[100];
-     
     int ch;
 
     for(int i = 0; i < 99 && (ch = fgetc(file)) != EOF; ++i){
@@ -29,6 +27,7 @@ int main(){
         printf("%d", ascii[j]);
     }
 
+    fclose(file);
 
     return 0;
 }
