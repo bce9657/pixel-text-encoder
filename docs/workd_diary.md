@@ -19,13 +19,30 @@
 PDF files start with a format indicator. Maybe it's better to read the text file from the back up to the indicator. \
 Image files also have a format indicator. 
 
+#### **file_reader.c test:**
+___
+returns:
+
+ext: H\
+e1llo, World!
+
+ASCII: 
+72101014910810811144328711111410810033100001874258400100000027400321001051504608018742591121125168020-3006625921-300656576118742590241-21240851761-300662696140080-3006566401480-300662592118742590721-2124087372180480160-300662528118742591361-212408795611229062257861682007-342746072111072962560-21240883201-27432853611874259176110-300662696118742592961-21240892161
+
+ASCII: 72 (H) 10 (enter) 101 (e) 49 (1) ...
+
+I need to find a way to work with the ascii term. \
+**Maybe safe it in a dynamic array?** The ascii values are then given to binary_data.c. currently, it just turns one ascii decimal value into a binary value. There should be another function to turn the bits into form for $Y'C_BC_R$ representation.
+
 ### Work Completed
+- Figure a way out to read a .txt or .pdf file with c. 
+- Which image format will be used. Which serves the goal of this project best.
+- file_reader.c can read a .txt file. 
+- binary.c can turn one ascii value in decimal into a binary form.
 
 ### To-Do
 
-- Which image format will be used. Which serves the goal of this project best.
-- Figure a way out to read a .txt or .pdf file with c. How can I find the last character in a text file. 
-
+- Make a code to create a .json mapping ascii charachters to a $Y'C_BC_R$ range
 
 ### Literature/Resources used
 

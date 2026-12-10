@@ -1,10 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "headers/file_reader.h"
 
-/*REMINDER: Needs to be updated to work as a module*/
-int readFile(const char *filenPath, char *content, int ascii){
-    FILE *file = fopen("input/test.txt", "r");
+
+/*REMINDER: Needs to be updated to work as a module, char* content is obsolete. should be removed later*/
+int readFile(const char* filenPath, int* ascii){
+    FILE* file = fopen(filePath, "r");
 
     if(file == NULL){
         printf("Error: File either doesn't exist or cannot be opened.\n");
@@ -12,22 +14,17 @@ int readFile(const char *filenPath, char *content, int ascii){
     }
 
     int ch;
+    int* ascii;
+    int i = 0;
 
-    for(int i = 0; i < 99 && (ch = fgetc(file)) != EOF; ++i){
-        c[i] = (char)ch;
+    //REMINDER: Change to while and pass i (length of array) and return that to main. 
+    for(i = 0; i < 99 && (ch = fgetc(file)) != EOF; ++i){
         ascii[i] = (int)ch;
     }
     
     c[99] = '\0';
 
-    printf("Text: %s\n",c);
-    printf("ASCII: \n");
-
-    for(int j = 0; j < 99; ++j){
-        printf("%d", ascii[j]);
-    }
-
     fclose(file);
 
-    return 0;
+    return ascii;
 }

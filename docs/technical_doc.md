@@ -1,16 +1,15 @@
 # Technical Documentation
 
-## 1. Project Overview
-
-In digital video and photography, the $Y'C_BC_R$ is a color space used as part of the color image/video pipeline. $Y'C_BC_R$ is based on RGB primaries. $Y'$ is the luma componant (luminosity), and $C_B$ and $C_R$ are the blue-difference and red-difference chroma componants.
-
-## 2. Data Representation
+This part is for documenting how data is represented in character encoding, colour spaces and their mathematical relationship, and it's implementation in C. The main reason for this doc is to write down the technical components of this project for myself as well as others so they may get a deeper understand of how each part works.
 
 
-### 2.1 Text Encoding
-### 2.2 ASCII
-### 2.3 UTF-8
-### 2.4 Binary Representation
+## 1. Data Representation
+
+
+### 1.1 Text Encoding
+### 1.2 ASCII
+### 1.3 UTF-8
+### 1.4 Binary Representation
 
 <u>**Format Indicators**</u>
 
@@ -22,9 +21,9 @@ In digital video and photography, the $Y'C_BC_R$ is a color space used as part o
 
 
 
-## 3. Colour Encoding
+## 2. Colour Encoding
 
-### 3.1 RGB
+### 2.1 RGB
 A pixel is represented by three values: **R**ed** B**blue** G**reen. Each channel commonly has values ranging from 0-255.
 
 For example:
@@ -43,32 +42,54 @@ With a 8-bit RGB values, there are $256^3=16,777,216$ possible colours. RGB is u
 Human vision relies more on luminance differences than chromatic ones, which is why $Y'C_BC_R$ colour space has been chosen as a basis for the encoding. $Y'C_BC_R$ is still based on RGB primaries ($C_BC_R$ values), but it also accounts for luminance ($Y'$)
 
 
-### 3.2 Luma
-### 3.3 Chroma
-### 3.4 $Y'P_bP_r$
-### 3.5 $Y'C_BC_R$
-### 3.6 ITU-R BT.601 conversion
+### 2.2 Luma
+
+The most important aspect of human vision is how luminous something appears (grey-scale) rather than the ability to differentiate between colours (hue). 
 
 
-## 4. Mathematical Foudnations
+There are three different ways to describe luminosity:
 
-### 4.1 RGB to $Y'C_BC_R$
-### 4.2 $Y'C_BC_R$ to RGB
-### 4.3 Quantization
+**1. Luminance:** \
+Luminance is defined as a measurement of the luminous intensity per unit area. It's essentially a physical quantity describing how much light is emitted/reflected from (or passes through) an object. The SI unit is $cd/m^2$, which means the intensity is constant from any distant.\
+In **specular reflection**, light is reflected at the same angle at the point of incidence as the light hits the plane ($\theta_r = \theta_i$). At the regular reflection angle, the luminance will be the highest. This is the case in shiny bodies (mirrors/polished metal)\
+In **general reflecting surfaces**, the light diffuses into many, different angles. Depending on the angle of measurement, luminosity is higher or lower.\
+On **lambertian surfaces**, light diffuses evenly across all angles, meaningt the luminosity is equal in all directions.
 
+**2. Brightness**\
+Brightness is the perceived luminosity of an oberserver. It is subjective, and it's intensity depends on the physiology of whoever perceives the light. 
 
-
-## 5. Pixel Grid
-
-### 5.1 Pixel Structure
-### 5.2 Data Mapping
-### 5.3 Grid Dimensions
-### 5.4 Pixel Ordering
+**3. Luma**
 
 
-## 6. Implementation
+### 2.3 Chroma
+### 2.4 $Y`UV$
 
-### 6.1 File Reading
-### 6.2 Encoding
-### 6.3 Output Generation
-### 6.x Makefile 
+The term YUV 
+
+### 2.4 $Y'P_bP_r$
+### 2.5 $Y'C_BC_R$
+### 2.6 ITU-R BT.601 conversion
+
+
+## 3. Mathematical Foudnations
+
+### 3.1 RGB to $Y'C_BC_R$
+### 3.2 $Y'C_BC_R$ to RGB
+### 3.3 Quantization
+
+
+
+## 4. Pixel Grid
+
+### 4.1 Pixel Structure
+### 4.2 Data Mapping
+### 4.3 Grid Dimensions
+### 4.4 Pixel Ordering
+
+
+## 5. Implementation
+
+### 5.1 File Reading
+### 5.2 Encoding
+### 5.3 Output Generation
+### 5.x Makefile 
