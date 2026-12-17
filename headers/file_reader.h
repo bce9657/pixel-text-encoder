@@ -8,7 +8,7 @@
 typedef int (*ChunkCallback)(
     const unsigned char *data,
     size_t size,
-    void* user_data
+    void* pixEncoder
 );
 
 int readFile(const char* filenPath, ChunkCallback callback, void* pixEncoder);
