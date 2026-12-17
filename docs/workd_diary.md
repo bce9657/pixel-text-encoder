@@ -51,3 +51,7 @@ I need to find a way to work with the ascii term. \
 - [GeeksForGeeks - C program to write an image in PGM format](https://www.geeksforgeeks.org/c/c-program-to-write-an-image-in-pgm-format/)
 
 
+# 13.12.2026
+
+After reading up on possible solutions for the project, I changed the file format from jpeg to png. And because $Y'C_BC_R$ is not supported in a png format, i have decided to use a simple RGB colour space. It's easier to convert RGB to $Y'C_BC_R$ if I want to implement jpeg later. 
+

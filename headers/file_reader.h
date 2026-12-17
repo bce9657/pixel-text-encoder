@@ -1,9 +1,16 @@
 #ifndef FILE_READER_H
 #define FILE_READER_H
 
-/*REMINDER: Needs to be dynamic*/
-#define DYNAMIC_FILE_SIZE 100
+#include <stddef.h>
 
-int readFile(const char* filenPath, int* ascii);
+#define CHUNK_SIZE 1024
+
+typedef int (*ChunkCallback)(
+    const unsigned char *data,
+    size_t size,
+    void* user_data
+);
+
+int readFile(const char* filenPath, ChunkCallback callback, void* pixEncoder);
 
 #endif

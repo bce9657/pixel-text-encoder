@@ -1,10 +1,39 @@
 #include <stdio.h>
-#include "/workspaces/pixel-text-encoder/headers/file_reader.h"
+#include <inttypes.h>
+#include <string.h>
 
+#pragma pack(push, 1)
+typedef struct {
+    uint8_t signature[8];
+} png_signature_t;
+
+typedef struct {
+    uint32_t chunkLen;
+    uint32_t type;
+    uint32_t width;
+    uint32_t height;
+    uint8_t bitDepth;
+} ihdr_t;
+#pragma pack(pop)
+
+uint8_t pngSignature[] = {137, 80, 78, 71, 13, 10, 26, 10};
 int main(){
-    int* ascii;
-    readFile("input/test.txt", ascii);
+    uint8_t readBuffer[256];
 
-    printf("%d\n", *ascii);
+    printf("%ld \n", sizeof(ihdr_t));
+
+    FILE* pImage = fopen("input/image.png", "rb");
+    fread(readBuffer, 1, 256, pImage);
+    png_signature_t* sig = (png_signature_t*) readBuffer;
+
+    if (memcmp(sig, pngSignature, 8ul) == 0) {
+        ihdr_t* pImageHeader = (ihdr_t*) &(readBuffer[8]);
+
+        //printf("0x%X\n", sig->signature[0]);
+        printf("type: 0x%X, Height: 0x%X", pImageHeader->type, pImageHeader->width);
+    } else {
+        printf("no png");
+    }
+
     return 0;
 }
