@@ -2,6 +2,8 @@
 #include <inttypes.h>
 #include <string.h>
 
+#include "headers/file_reader.h"
+
 #pragma pack(push, 1)
 typedef struct {
     uint8_t signature[8];
