@@ -126,21 +126,25 @@ The YUV colour space was first introduced in colour televison. While black and w
 ### 5.1 File Reading
 ### 5.2 Encoding
 ### 5.3 Output Generation
-### 5.4 PNG
+## 6. PNG Specification
 
-<u><b>File header:</b></u>
+### 6.1 PNG magic number
 
-|Values (hex)|Purpose|
-|---|---|
-|`89`|Detects transmission systems that don't supprot 8 bit data and reduces the chance that a text file is mistakenly interpreted as a PNG.|
-|`50 4E 47`|"PNG", allows a person to identify the format in a text editor|
-|`0D 0A`| DOS-style line ending (CRLF) to detect DOS-Unix line ending conversion of the data|
-|`1A`|End-of-file character|
-|`0A`|Unix style line ending to detect Unix-DOS line ending conversion|
+Every PNG file starts with the same bytes:`89 50 4E 47 0D 0A 1A 0A`
+
+|hex value|ascii character|meaning|
+|---|---|---|
+|`89`|‰|Detects systems that don't support 8 bit data. It reduces the risk of reading another file as a PNG.|
+|`50 4E 47`|PNG|Allows a human to identify the format in a text editor|
+|`0D 0A`||DOS-style line ending to detext DOS-Unix line ending conversion of the data|
+|`1A`||End-of-file character|
+
+### 6.2 Chunks
+
+#### 6.2.1 IHDR
 
 
-<u><b>Chunks</b></u>
-
+#### 5.4
 After the Header comes a series of chunks. 
 
 
