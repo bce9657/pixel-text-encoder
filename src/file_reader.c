@@ -3,7 +3,7 @@ This function reads a input file in chunks.
 */
 #include <stdio.h>
 
-#include "headers/file_reader.h"
+#include "include/file_reader.h"
 
 
 /*
@@ -27,7 +27,7 @@ int readFile(const char* filePath, ChunkCallback callback, void* pixelEncoder){
     REMINDER: Is "size_t 1" alright to use, even for UTF-8 characters? 
     ___________________________________________________________________
     */
-    while((bytes_read = fread(buffer, 1, CHUNK_SIZE, file)) > 0){
+    while((read_bytes = fread(buffer, 1, CHUNK_SIZE, file)) > 0){
         if(callback(buffer, read_bytes, pixelEncoder) != 0){
             fclose(file);
             return -2;
@@ -39,7 +39,7 @@ int readFile(const char* filePath, ChunkCallback callback, void* pixelEncoder){
         return -3;
     }
 
-    fclose(file)
+    fclose(file);
 
     return 0;
 }

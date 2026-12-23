@@ -4,9 +4,9 @@
 typedef struct{
     uint32_t width;
     uint32_t height;
-    uint8_t bitDepth; //allowed for greyscale: 1, 2, 4, 8, 16
+    uint8_t bitDepth;               //allowed for greyscale: 1, 2, 4, 8, 16
     uint8_t colourType;
-    uint8_t compressionMethod;  //deflate/inflate: 0
+    uint8_t compressionMethod;      //deflate/inflate: 0
     uint8_t filterMethod;
     uint8_t interfaceMethod; 
 }ihdr_t;

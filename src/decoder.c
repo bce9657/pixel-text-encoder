@@ -4,10 +4,22 @@ The binary data can be converted back into its original string
 when needed.
 */
 
-#include <stdint.h>
+void invertEndian(){
 
-typedef struct {
-    uint32_t width;
-    uint8_t bitDepth;
-} ihdr_t;
+}
 
+// void lzssDecoder(){
+
+// }
+
+// void huffmanCode(){
+
+// }
+
+void pngDecoder(){
+
+}
+
+int pngReader(const char* pngPath, void* pngDecoder){
+
+}

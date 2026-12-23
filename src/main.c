@@ -1,9 +1,11 @@
 #include <stdio.h>
-#include <inttypes.h>
+//#include <inttypes.h>
 #include <string.h>
 
-#include "file_reader.h"
+//#include "/Users/berkancetin/Documents/uni_cs/projekt_strukturierte_programmierung/pixel-text-encoder/include/file_reader.h"
+#include "/Users/berkancetin/Documents/uni_cs/projekt_strukturierte_programmierung/pixel-text-encoder/include/decoder.h"
 
+/*
 #pragma pack(push, 1)
 typedef struct {
     uint8_t signature[8];
@@ -19,6 +21,8 @@ typedef struct {
 #pragma pack(pop)
 
 uint8_t pngSignature[] = {137, 80, 78, 71, 13, 10, 26, 10};
+*/
+
 int main(){
     uint8_t readBuffer[256];
 
@@ -26,13 +30,13 @@ int main(){
 
     FILE* pImage = fopen("input/image.png", "rb");
     fread(readBuffer, 1, 256, pImage);
-    png_signature_t* sig = (png_signature_t*) readBuffer;
+    signitures_t* sig = (signitures_t*) readBuffer;
 
-    if (memcmp(sig, pngSignature, 8ul) == 0) {
+    if (memcmp(sig, pngSigniture, 8ul) == 0) {
         ihdr_t* pImageHeader = (ihdr_t*) &(readBuffer[8]);
 
         //printf("0x%X\n", sig->signature[0]);
-        printf("type: 0x%X, Height: 0x%X", pImageHeader->type, pImageHeader->width);
+        printf("type: 0x%X, Height: 0x%X", pImageHeader->colourType, pImageHeader->width);
     } else {
         printf("no png");
     }
